@@ -1,0 +1,18 @@
+services:
+  voice-agent:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile
+
+    container_name: ai_voice_customer_agent
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ../../backend:/app
+
+    env_file:
+      - ../../backend/.env
+
+    restart: unless-stopped

@@ -1,0 +1,36 @@
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# ── Environment & Secrets ───────────────────────────────────────────────────
+.env
+.env.*
+
+# ── Vector DB (generated data, not source code) ─────────────────────────────
+backend/vector_db/
+vector_db/
+
+# ── Pytest ──────────────────────────────────────────────────────────────────
+.pytest_cache/
+
+# ── Generated audio files ───────────────────────────────────────────────────
+backend/static/audio/*.wav
+backend/static/audio/*.mp3
+
+# ── IDE / Editor ────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# ── Qoder (IDE cache) ───────────────────────────────────────────────────────
+.qoder/
+
+# ── Logs ────────────────────────────────────────────────────────────────────
+*.log
