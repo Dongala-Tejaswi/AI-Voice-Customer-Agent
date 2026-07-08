@@ -44,8 +44,8 @@ Voice Agent
    ├──────────────► Deepgram STT
    │
    └──────────────► ElevenLabs TTS
-   <img width="1920" height="917" alt="image" src="https://github.com/user-attachments/assets/e1805cb3-d248-4abb-99da-533baf04e820" />
-  <img width="1920" height="909" alt="image" src="https://github.com/user-attachments/assets/146fc58c-765c-4912-a656-1f5290e7c5a3" />
+  <img width="1595" height="917" alt="image" src="https://github.com/user-attachments/assets/de0cf797-3bdb-45c0-8c28-b892dc58d3ea" />
+
  <img width="5616" height="4686" alt="deepseek_mermaid_20260707_d6fef9" src="https://github.com/user-attachments/assets/23031547-4528-42a7-9c5a-03436849c7bc" />
  <img width="6052" height="4933" alt="deepseek_mermaid_20260707_3b3959" src="https://github.com/user-attachments/assets/61803bda-f661-4bc6-b2bc-da698562c303" />
 
