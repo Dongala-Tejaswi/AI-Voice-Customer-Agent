@@ -65,10 +65,25 @@ async def vapi_webhook(request: Request):
     Handles tool-calls, knowledge-base RAG, assistant-request,
     and logs call lifecycle events (status, transcript, end-of-call).
     """
-    body = await request.json()
-    message = body.get("message", {})
-    response = handle_vapi_event(message)
-    return response if response is not None else {}
+    import logging
+    _logger = logging.getLogger("voice-agent.webhook")
+
+    try:
+        body = await request.json()
+    except Exception:
+        _logger.error("Failed to parse webhook JSON body")
+        return {}
+
+    _logger.info("Vapi webhook received: type=%s", body.get("type", "unknown"))
+    _logger.debug("Vapi webhook body: %s", body)
+
+    try:
+        response = handle_vapi_event(body)
+        _logger.info("Vapi webhook response: %s", response)
+        return response if response is not None else {}
+    except Exception as exc:
+        _logger.exception("Error handling Vapi webhook: %s", exc)
+        return {}
 
 
 @app.get("/health")

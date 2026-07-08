@@ -15,11 +15,6 @@ orders_db = {
         "product": "Mobile Phone",
         "status": "Delivered",
     },
-    "ORD1003": {
-        "customer": "David",
-        "product": "Headphones",
-        "status": "Processing",
-    },
 }
 
 

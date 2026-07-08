@@ -15,27 +15,37 @@ logger = logging.getLogger("voice-agent.vapi")
 
 
 def _execute_tool(name: str, parameters: dict) -> str:
-    if name == "check_order_status":
-        query = parameters.get("user_query", "")
-        return get_order_status(query)
+    try:
+        if name == "check_order_status":
+            query = parameters.get("user_query", "")
+            logger.info("check_order_status called with query: %s", query)
+            return get_order_status(query)
 
-    if name == "book_appointment":
-        query = parameters.get("user_query", "")
-        return book_appointment(query)
+        if name == "book_appointment":
+            query = parameters.get("user_query", "")
+            logger.info("book_appointment called with query: %s", query)
+            return book_appointment(query)
 
-    if name == "transfer_to_human":
-        reason = parameters.get("reason", "Customer requested a human agent")
-        return (
-            f"Transferring you to a human agent now. Reason: {reason}"
-        )
+        if name == "transfer_to_human":
+            reason = parameters.get("reason", "Customer requested a human agent")
+            logger.info("transfer_to_human called, reason: %s", reason)
+            return (
+                f"Transferring you to a human agent now. Reason: {reason}"
+            )
 
-    return f"Unknown tool: {name}"
+        logger.warning("Unknown tool called: %s", name)
+        return f"Unknown tool: {name}"
+    except Exception as exc:
+        logger.exception("Error executing tool '%s': %s", name, exc)
+        return f"Error executing {name}: {str(exc)}"
 
 
 def handle_tool_calls(message: dict) -> dict:
     results = []
+    tool_call_list = message.get("toolCallList", [])
+    logger.info("handle_tool_calls received %d tool call(s)", len(tool_call_list))
 
-    for tool_call in message.get("toolCallList", []):
+    for tool_call in tool_call_list:
         name = tool_call.get("name", "")
         tool_call_id = tool_call.get("id", "")
         parameters = tool_call.get("parameters", {})
@@ -46,7 +56,9 @@ def handle_tool_calls(message: dict) -> dict:
             except json.JSONDecodeError:
                 parameters = {"user_query": parameters}
 
+        logger.info("Executing tool '%s' (id=%s) with params: %s", name, tool_call_id, parameters)
         result = _execute_tool(name, parameters)
+        logger.info("Tool '%s' result: %s", name, result)
         results.append(
             {
                 "name": name,
